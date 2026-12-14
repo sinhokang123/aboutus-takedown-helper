@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sinhokang123.github.io/aboutus-takedown-helper/sitemap.xml

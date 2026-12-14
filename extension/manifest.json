@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "어바웃어스 — 원클릭 삭제요청·증거채증 도우미",
+  "short_name": "어바웃어스 삭제 도우미",
+  "version": "1.0.0",
+  "description": "현재 탭에서 1클릭으로 URL·시각 SHA-256 채증, RDAP 해외 호스팅 조회, 44개 플랫폼 공식 신고 창구, 국문 삭제요청서·영문 DMCA 복사, 임시조치 30일(.ics) 저장을 돕는 무료 오픈소스 도구.",
+  "homepage_url": "https://www.aboutusforyou.com/",
+  "author": "어바웃어스 (AboutUs Korea)",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "어바웃어스 삭제요청·증거채증 도우미",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://rdap.org/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

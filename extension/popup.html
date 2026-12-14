@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>어바웃어스 원클릭 삭제요청·증거채증 도우미</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-brand">
+      <img src="icons/icon32.png" alt="어바웃어스" width="24" height="24" class="hdr-icon" />
+      <div>
+        <h1 class="hdr-title">어바웃어스 삭제·채증 도우미</h1>
+        <p class="hdr-sub">100% 로컬 처리 · 로그인·서버 전송 없음</p>
+      </div>
+    </div>
+    <span id="platform-badge" class="badge">판독 중...</span>
+  </header>
+
+  <main class="main">
+    <section class="url-box">
+      <label for="target-url" class="lbl">현재 탭 URL (수정 가능)</label>
+      <input id="target-url" type="url" class="inp" placeholder="https://..." />
+      <p id="page-title" class="page-title"></p>
+      <div class="meta-strip">
+        <span id="captured-time" class="mono"></span>
+        <span id="platform-cat" class="cat-pill"></span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="기능 전환">
+      <button type="button" class="tab active" data-tab="portal" role="tab" aria-selected="true">1. 창구·채증</button>
+      <button type="button" class="tab" data-tab="rdap" role="tab" aria-selected="false">2. RDAP 호스팅</button>
+      <button type="button" class="tab" data-tab="letter" role="tab" aria-selected="false">3. 요청서·DMCA</button>
+    </nav>
+
+    <!-- TAB 1: Official Portal + SHA-256 Local Evidence Capture + .ics -->
+    <section id="panel-portal" class="panel active" role="tabpanel">
+      <div class="card">
+        <div class="kv">
+          <span class="k">매칭된 플랫폼</span>
+          <strong id="platform-name" class="v">-</strong>
+        </div>
+        <div class="kv">
+          <span class="k">접수 자격·요건</span>
+          <p id="platform-login" class="v-sm">-</p>
+        </div>
+        <div class="kv">
+          <span class="k">필수 준비 체크리스트</span>
+          <ul id="platform-checklist" class="chk-list"></ul>
+        </div>
+      </div>
+
+      <div class="btn-grid">
+        <button type="button" id="btn-open-portal" class="btn btn-primary">공식 신고 창구 바로 열기 ↗</button>
+        <button type="button" id="btn-capture-evidence" class="btn btn-dark">현재 화면 캡처 + SHA-256 채증 저장</button>
+        <button type="button" id="btn-download-ics" class="btn btn-secondary">임시조치 30일 일정(.ics) 저장</button>
+        <button type="button" id="btn-open-guide" class="btn btn-secondary">상세 절차 가이드 보기 ↗</button>
+      </div>
+
+      <div id="evidence-status" class="status-box hidden" aria-live="polite"></div>
+    </section>
+
+    <!-- TAB 2: Live ICANN RDAP Lookup -->
+    <section id="panel-rdap" class="panel" role="tabpanel">
+      <p class="desc">
+        해외 사이트·미러 사이트의 <strong>도메인 등록기관(Registrar)·네임서버·CDN(Cloudflare 등)·Abuse 연락처</strong>를 공개 ICANN RDAP 표준으로 즉시 조회합니다.
+      </p>
+      <div class="btn-row">
+        <button type="button" id="btn-run-rdap" class="btn btn-primary">도메인 RDAP 실시간 조회</button>
+        <button type="button" id="btn-open-live-diag" class="btn btn-secondary">웹 5건 동시 진단기 ↗</button>
+      </div>
+      <div id="rdap-output" class="rdap-box">
+        <p class="muted">위 버튼을 눌러 현재 탭 도메인의 등록기관·네임서버·Abuse 이메일을 조회하세요.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: Korean / English DMCA Letter Generator -->
+    <section id="panel-letter" class="panel" role="tabpanel">
+      <div class="row-2">
+        <div>
+          <label for="sel-violation" class="lbl">침해 유형</label>
+          <select id="sel-violation" class="inp">
+            <option value="명예훼손·허위사실 유포">명예훼손·허위사실</option>
+            <option value="사생활 침해·개인정보(실명·연락처·사진) 무단 노출">개인정보·초상권 노출</option>
+            <option value="저작물(사진·영상·글) 무단 복제·저작권 침해">저작권·불펌(DMCA)</option>
+            <option value="계정 사칭·도용">계정 사칭·도용</option>
+            <option value="매장·기업 허위 리뷰 및 영업방해">허위 리뷰·영업방해</option>
+          </select>
+        </div>
+        <div>
+          <label for="sel-lang" class="lbl">문서 언어</label>
+          <select id="sel-lang" class="inp">
+            <option value="ko">국문 삭제요청서</option>
+            <option value="en">영문 DMCA / Abuse</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="inp-excerpt" class="lbl">침해 문구 / 영상 구간</label>
+          <input id="inp-excerpt" type="text" class="inp" placeholder="예: 본문 2번째 줄 / 00:45~01:10" />
+        </div>
+        <div>
+          <label for="inp-applicant" class="lbl">신청인 성명·상호 (선택)</label>
+          <input id="inp-applicant" type="text" class="inp" placeholder="미입력 시 자리표시" />
+        </div>
+      </div>
+
+      <textarea id="letter-preview" class="letter-area" readonly></textarea>
+
+      <div class="btn-row">
+        <button type="button" id="btn-copy-letter" class="btn btn-primary">요청서 초안 복사</button>
+        <button type="button" id="btn-download-letter" class="btn btn-secondary">텍스트(.txt) 저장</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <p class="ftr-notice">
+      조치 가능 여부와 기간은 각 플랫폼·법령 심사에 따라 달라지며 결과를 미리 보장하지 않습니다.
+    </p>
+    <div class="ftr-links">
+      <a href="https://www.aboutusforyou.com/" target="_blank" rel="noopener noreferrer">어바웃어스 홈</a>
+      <a href="https://www.aboutusforyou.com/%EB%AC%B4%EB%A3%8C-%EC%82%AD%EC%A0%9C-%EB%8F%84%EA%B5%AC" target="_blank" rel="noopener noreferrer">무료 도구 6종</a>
+      <a href="https://www.aboutusforyou.com/%EC%82%AD%EC%A0%9C-%EC%B0%BD%EA%B5%AC-%EB%94%94%EB%A0%89%ED%84%B0%EB%A6%AC" target="_blank" rel="noopener noreferrer">44개 창구</a>
+      <a href="https://pf.kakao.com/_HZuxmb/chat" target="_blank" rel="noopener noreferrer">비공개 1차 무료 검토 ↗</a>
+    </div>
+    <p class="ftr-nap">어바웃어스(대표 강신영 · 사업자등록번호 311-11-53892) · 오픈소스 MIT</p>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

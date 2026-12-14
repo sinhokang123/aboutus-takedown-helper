@@ -10,7 +10,8 @@
 - **Small Promo Tile (440x280 PNG):** `store/promo-small-440x280.png`
 - **카테고리:** `Productivity` (생산성) 또는 `Privacy & Security` (개인정보 보호 및 보안)
 - **공식 웹사이트 (Search Console 도메인 인증 연결 권장):** `https://www.aboutusforyou.com/`
-- **개인정보 처리방침 URL:** `https://www.aboutusforyou.com/privacy` (또는 GitHub `PRIVACY.md` 공개 URL)
+- **확장프로그램 전용 안내 페이지:** `https://sinhokang123.github.io/aboutus-takedown-helper/`
+- **개인정보 처리방침 URL:** `https://sinhokang123.github.io/aboutus-takedown-helper/privacy.html` (또는 `https://www.aboutusforyou.com/privacy`)
 
 ---
 

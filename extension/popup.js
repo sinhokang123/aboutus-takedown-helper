@@ -121,7 +121,7 @@ async function captureEvidencePackage() {
 
   const receipt = {
     schema: "aboutus-korea/evidence-receipt@1",
-    generatedBy: "어바웃어스 원클릭 삭제요청·증거채증 도우미 v1.0.1 (https://www.aboutusforyou.com/)",
+    generatedBy: "어바웃어스 원클릭 삭제요청·증거채증 도우미 v1.0.2 (https://www.aboutusforyou.com/)",
     note: "로컬 브라우저에서 생성된 참고용 채증 기록이며 법적 효력·원본성 판단은 수사기관·법원·플랫폼 기준에 따릅니다.",
     capturedAtUtc: now.toISOString(),
     capturedAtKst: kst,

@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "어바웃어스 — 원클릭 삭제요청·증거채증 도우미",
   "short_name": "어바웃어스 삭제 도우미",
-  "version": "1.0.1",
-  "description": "디시·네이버·유튜브·X·인스타·해외 사이트에서 1클릭 SHA-256 증거 채증, RDAP 호스팅 조회, 합법 삭제요청서·DMCA 복사, 임시조치 30일(.ics) 저장을 돕는 무료 오픈소스 도구",
+  "version": "1.0.2",
+  "description": "현재 페이지의 화면과 SHA-256 해시를 저장하고, 신고 창구를 찾아 삭제요청서 초안과 일정 파일을 만듭니다. 필요할 때만 도메인 등록 정보를 조회합니다.",
   "homepage_url": "https://www.aboutusforyou.com/",
   "author": "어바웃어스 (AboutUs Korea)",
   "icons": {

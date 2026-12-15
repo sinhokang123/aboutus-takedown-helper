@@ -24,11 +24,11 @@
 
 ## 설치 방법
 ### 1) Chrome Web Store (심사 제출 패키지 포함)
-- Chrome Web Store 심사 등록용 배포 아카이브: `dist/aboutus-takedown-helper-v1.0.1.zip`
+- Chrome Web Store 심사 등록용 배포 아카이브: `dist/aboutus-takedown-helper-v1.0.2.zip`
 - 스토어 등록 문안 및 권한 소명서: [`store/CHROME_WEB_STORE_LISTING.md`](./store/CHROME_WEB_STORE_LISTING.md)
 
 ### 2) 개발자 모드 로컬 즉시 설치 (30초)
-1. 이 저장소를 내려받거나 [확장 프로그램 ZIP](./dist/aboutus-takedown-helper-v1.0.1.zip)을 받아 압축을 풉니다.
+1. 이 저장소를 내려받거나 [확장 프로그램 ZIP](./dist/aboutus-takedown-helper-v1.0.2.zip)을 받아 압축을 풉니다.
 2. Chrome 주소창에 `chrome://extensions` 입력 → 우측 상단 **개발자 모드** 활성화.
 3. **압축해제된 확장 프로그램을 로드합니다** 클릭 → 저장소의 `extension/` 폴더 또는 확장 프로그램 ZIP을 푼 폴더 선택.
 

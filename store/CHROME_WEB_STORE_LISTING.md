@@ -52,8 +52,9 @@
 
 ■ 공식 제작·공개: 디지털장의사 어바웃어스
 - 공식 웹사이트: https://www.aboutusforyou.com/
-- 무료 삭제 도구 6종: https://www.aboutusforyou.com/무료-삭제-도구
+- 무료 삭제 도구 8종 (비용·견적 진단기 · SHA-256 증거 채증 패키저 포함): https://www.aboutusforyou.com/무료-삭제-도구
 - 44개 공식 신고 창구 디렉터리: https://www.aboutusforyou.com/삭제-창구-디렉터리
+- 2026 44개 플랫폼 삭제 데이터 보도팩 & 공개 OpenAPI 3.1: https://www.aboutusforyou.com/press-data-2026 · https://www.aboutusforyou.com/openapi.json
 - 사업자 정보: 어바웃어스 (대표 강신영 · 사업자등록번호 311-11-53892 · support@aboutusforyou.com)
 ```
 

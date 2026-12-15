@@ -1,6 +1,6 @@
 # 어바웃어스 — 원클릭 삭제요청·증거채증 도우미 (Chrome Extension MV3)
 
-> **100% 무료 · MIT 오픈소스 · 로그인 없음 · 서버 전송 0건(로컬 처리)**
+> **100% 무료 · MIT 오픈소스 · 로그인 없음 · 로컬 채증 · 선택적 RDAP 조회**
 > 공식 제작·공개: [디지털장의사 어바웃어스 (aboutusforyou.com)](https://www.aboutusforyou.com/)
 
 디시인사이드·네이버·카카오/다음·유튜브·X(트위터)·인스타그램·틱톡·나무위키·잡플래닛·배달앱·해외 웹사이트를 보고 있는 **현재 탭에서 클릭 한 번으로** 공식 권리침해 신고 창구 확인, SHA-256 로컬 증거 채증, ICANN RDAP 해외 호스팅 조회, 국문 삭제요청서·영문 DMCA 초안 복사, 임시조치 30일(`.ics`) 캘린더 저장까지 실행하는 Chrome 확장프로그램입니다.
@@ -24,25 +24,25 @@
 
 ## 설치 방법
 ### 1) Chrome Web Store (심사 제출 패키지 포함)
-- Chrome Web Store 심사 등록용 배포 아카이브: `dist/aboutus-takedown-helper-v1.0.0.zip`
+- Chrome Web Store 심사 등록용 배포 아카이브: `dist/aboutus-takedown-helper-v1.0.1.zip`
 - 스토어 등록 문안 및 권한 소명서: [`store/CHROME_WEB_STORE_LISTING.md`](./store/CHROME_WEB_STORE_LISTING.md)
 
 ### 2) 개발자 모드 로컬 즉시 설치 (30초)
-1. 이 저장소를 내려받거나 Release에서 `aboutus-takedown-helper-v1.0.0.zip`을 받아 압축을 풉니다.
+1. 이 저장소를 내려받거나 [확장 프로그램 ZIP](./dist/aboutus-takedown-helper-v1.0.1.zip)을 받아 압축을 풉니다.
 2. Chrome 주소창에 `chrome://extensions` 입력 → 우측 상단 **개발자 모드** 활성화.
-3. **압축해제된 확장 프로그램을 로드합니다** 클릭 → `extension/` 폴더 선택.
+3. **압축해제된 확장 프로그램을 로드합니다** 클릭 → 저장소의 `extension/` 폴더 또는 확장 프로그램 ZIP을 푼 폴더 선택.
 
 ---
 
 ## 보안·개인정보 보호 원칙
-- **서버 전송 0건:** URL, 캡처 이미지, 요청서 입력 내용 모두 브라우저 메모리·로컬 PC에만 머뭅니다. ([`PRIVACY.md`](./PRIVACY.md))
+- **채증 파일과 요청서는 기기에서 처리합니다.** RDAP 조회 버튼을 누르면 현재 탭 또는 직접 입력한 URL에서 도메인 이름을 추출해 rdap.org로 보냅니다. URL 경로, 검색어, 화면 캡처, 요청서 내용은 전송하지 않습니다. ([`PRIVACY.md`](./PRIVACY.md))
 - **최소 권한(MV3):** `activeTab`, `downloads`, `https://rdap.org/*`만 사용하며 백그라운드 추적이나 외부 원격 스크립트가 전혀 없습니다.
 - **정직한 안내 원칙:** 실제 삭제·비노출 여부와 기간은 각 플랫폼과 법령의 심사에 따라 달라지며, 본 도구는 합법적인 직접 신청과 채증을 돕는 유틸리티로 결과를 미리 보장하지 않습니다.
 
 ---
 
 ## 함께 쓰는 어바웃어스 무료 웹 도구
-- [무료 삭제 도구 6종 허브](https://www.aboutusforyou.com/%EB%AC%B4%EB%A3%8C-%EC%82%AD%EC%A0%9C-%EB%8F%84%EA%B5%AC)
+- [무료 삭제 도구 8종 허브](https://www.aboutusforyou.com/%EB%AC%B4%EB%A3%8C-%EC%82%AD%EC%A0%9C-%EB%8F%84%EA%B5%AC)
 - [국내·해외 44개 공식 삭제 창구 디렉터리](https://www.aboutusforyou.com/%EC%82%AD%EC%A0%9C-%EC%B0%BD%EA%B5%AC-%EB%94%94%EB%A0%89%ED%84%B0%EB%A6%AC)
 - [실시간 URL·해외 호스팅 5건 동시 진단기](https://www.aboutusforyou.com/url-%EC%82%AD%EC%A0%9C-%EC%A7%84%EB%8B%A8%EA%B8%B0)
 - [임시조치 30일 계산기 (.ics)](https://www.aboutusforyou.com/%EC%9E%84%EC%8B%9C%EC%A1%B0%EC%B9%98-30%EC%9D%BC-%EA%B3%84%EC%82%B0%EA%B8%B0)

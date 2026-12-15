@@ -1,7 +1,7 @@
 # Chrome Web Store 등록 가이드 & 심사 제출 문안 (1-Click Copy & Paste)
 
 ## 1. 업로드 패키지 & 이미지 자산
-- **확장프로그램 ZIP (Developer Dashboard → New Item 업로드):** `dist/aboutus-takedown-helper-v1.0.0.zip`
+- **확장프로그램 ZIP (Developer Dashboard → New Item 업로드):** `dist/aboutus-takedown-helper-v1.0.1.zip`
 - **스토어 아이콘 (128x128):** `extension/icons/icon128.png`
 - **스크린샷 (1280x800 PNG, 3장):**
   1. `store/screenshot-1-detect-1280x800.png`
@@ -27,8 +27,8 @@
 ```text
 온라인에 명예훼손·사생활 침해·개인정보 노출·무단 복제 게시물이 올라왔을 때, 복잡한 신고 창구를 찾아 헤매거나 증거를 놓치지 않도록 돕는 무료 오픈소스 유틸리티입니다.
 
-■ 100% 브라우저 로컬 처리 (로그인 없음 · 서버 전송 0건)
-입력한 URL, 화면 캡처, 삭제요청서 문안은 어바웃어스 서버나 외부 분석 도구로 일체 전송되지 않으며 사용자 PC에만 저장됩니다.
+■ 채증·요청서는 내 PC에서 처리하고, 도메인 조회는 선택할 수 있습니다
+로그인 없이 화면 캡처, 채증 영수증, 삭제요청서 초안과 일정 파일을 기기에 저장합니다. RDAP 조회 버튼을 누르면 현재 탭 또는 직접 입력한 URL에서 도메인 이름을 추출해 rdap.org로 보냅니다. URL의 경로·검색어, 페이지 제목, 캡처 이미지, 요청서 내용은 조회 요청에 포함되지 않습니다.
 
 ■ 5가지 원클릭 핵심 기능
 1. 현재 탭 플랫폼 자동 판독 & 공식 신고 창구 바로 열기
@@ -68,6 +68,6 @@
 ### Permission Justifications
 - **`activeTab`**: `Used strictly when the user clicks the extension icon to read the active tab's URL/title and, only upon explicit button click, capture the visible tab screenshot locally for evidence documentation.`
 - **`downloads`**: `Used strictly upon explicit user button click to save locally generated evidence files (PNG screenshot, JSON SHA-256 receipt), takedown draft (.txt), or calendar reminder (.ics) directly to the user's computer.`
-- **`https://rdap.org/*` (Host permission)**: `Used only when the user explicitly clicks the RDAP Lookup button to query public ICANN RDAP domain registration/nameserver metadata for the active tab's domain.`
+- **`https://rdap.org/*` (Host permission)**: `When the user clicks RDAP Lookup, the extension sends the domain extracted from the active tab URL or a URL entered by the user to rdap.org to retrieve public registration and nameserver information. The request excludes URL paths, query strings, page titles, screenshots and drafts.`
 - **Remote Code**: `No — this extension does not execute any remote code. All JavaScript is bundled locally under strict MV3 CSP (script-src 'self').`
-- **Data Collection Certification**: Check **all "Does NOT collect/transmit user data"** boxes (zero analytics, zero telemetry, zero third-party sharing).
+- **Data usage**: Disclose the user-requested domain lookup. The RDAP service and any registry it redirects to receive the queried domain and can see the connection IP address. Evidence files and drafts are processed locally. The extension includes no analytics or advertising trackers.

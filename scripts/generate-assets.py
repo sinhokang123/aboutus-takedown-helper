@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/Users/kagnsinho/.gemini/antigravity/scratch/aboutus-takedown-helper")
+ROOT = Path(__file__).resolve().parents[1]
 ICON_DIR = ROOT / "extension" / "icons"
 STORE_DIR = ROOT / "store"
 ICON_DIR.mkdir(parents=True, exist_ok=True)
@@ -106,7 +106,7 @@ def draw_promo_tile():
     d.text((24, 110), "1클릭 SHA-256 증거 채증 · RDAP 호스팅 조회", fill=(147, 197, 253), font=load_font(15, True))
     d.text((24, 135), "44개 공식 신고 창구 · 삭제요청서/DMCA · 30일(.ics)", fill=(203, 213, 225), font=load_font(14, False))
 
-    chips = ["서버 무저장 100% 로컬", "로그인 불필요", "MIT 오픈소스"]
+    chips = ["채증 파일은 내 PC에", "로그인 불필요", "MIT 오픈소스"]
     x = 24
     for ch in chips:
         tw = int(d.textlength(ch, font=load_font(12, True)))
@@ -130,7 +130,7 @@ def draw_screenshot(filename: str, step_badge: str, headline: str, subline: str,
     icon = draw_icon(56)
     img.paste(icon, (56, 56), icon)
     d.text((126, 62), "어바웃어스 공식 무료 확장프로그램", fill=(147, 197, 253), font=load_font(16, True))
-    d.text((126, 86), "aboutusforyou.com · 100% 로컬 처리", fill=(148, 163, 184), font=load_font(14, False))
+    d.text((126, 86), "aboutusforyou.com · 채증 파일은 내 PC에 저장", fill=(148, 163, 184), font=load_font(14, False))
 
     badge_font = load_font(14, True)
     bw = int(d.textlength(step_badge, font=badge_font))
@@ -155,7 +155,7 @@ def draw_screenshot(filename: str, step_badge: str, headline: str, subline: str,
         d.text((102, y + 16), b, fill=(241, 245, 249), font=load_font(16, True))
         y += 66
 
-    d.text((56, H - 56), "로그인 없음 · 개인정보 서버 미전송 · 결과·기간 임의 보장 없음(합법 절차 안내)", fill=(100, 116, 139), font=load_font(13, False))
+    d.text((56, H - 56), "로그인 불필요 · RDAP 조회 시 도메인을 rdap.org로 전송 · 결과와 기간은 플랫폼별로 다릅니다.", fill=(100, 116, 139), font=load_font(13, False))
 
     # Right side: Realistic Chrome Extension Popup mockup
     px, py, pw, ph = 696, 64, 512, 672
@@ -169,7 +169,7 @@ def draw_screenshot(filename: str, step_badge: str, headline: str, subline: str,
     sm_icon = draw_icon(34)
     img.paste(sm_icon, (px + 20, py + 21), sm_icon)
     d.text((px + 66, py + 18), "어바웃어스 삭제·채증 도우미", fill=(255, 255, 255), font=load_font(18, True))
-    d.text((px + 66, py + 44), "100% 로컬 처리 · 로그인·서버 전송 없음", fill=(148, 163, 184), font=load_font(12, False))
+    d.text((px + 66, py + 44), "채증·요청서는 내 PC에서 · RDAP 조회는 선택", fill=(148, 163, 184), font=load_font(12, False))
 
     # Tabs bar
     tab_names = ["1. 창구·채증", "2. RDAP 호스팅", "3. 요청서·DMCA"]
@@ -239,7 +239,7 @@ def main():
         "운영자 연락처가 없는 해외·미러 사이트도 ICANN RDAP 표준으로\n도메인 등록기관·CDN(Cloudflare)·Abuse 연락처를 바로 확인합니다.",
         [
             "현재 화면 PNG 캡처 + KST 시각 + SHA-256 해시 영수증(.json)",
-            "입력 데이터·캡처 파일 100% 사용자 PC 로컬 저장(서버 미전송)",
+            "조회 버튼을 누를 때만 도메인 이름을 rdap.org로 전송",
             "ICANN RDAP로 등록기관·네임서버·Cloudflare CDN 즉시 판독",
         ],
         popup_tab=1,

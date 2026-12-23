@@ -58,7 +58,7 @@ await test("Platform matcher resolves Korean, Global, and Overseas URLs accurate
   assert.equal(matchPlatformByUrl("https://www.instagram.com/reel/xyz").id, "instagram");
   assert.equal(matchPlatformByUrl("https://www.tiktok.com/@a/video/1").id, "tiktok");
   assert.equal(matchPlatformByUrl("https://namu.wiki/w/test").id, "namuwiki");
-  assert.equal(matchPlatformByUrl("https://www.jobplanet.co.kr/companies/1").id, "jobplanet-blind");
+  assert.equal(matchPlatformByUrl("https://www.jobplanet.co.kr/companies/1").id, "jobplanet");
   assert.equal(matchPlatformByUrl("https://unknown-overseas-mirror.org/p/1").id, "overseas-generic");
   assert.equal(extractHostname("https://www.sub.example.co.kr/a"), "sub.example.co.kr");
   assert.equal(extractRegistrableDomain("sub.example.co.kr"), "example.co.kr");
@@ -100,8 +100,10 @@ await test("RFC 5545 .ics calendar generator builds 30-day KR and 10-business-da
   assert.match(icsKr, /DTSTART;VALUE=DATE:20270113/);
 
   const yt = matchPlatformByUrl("https://www.youtube.com/watch?v=123");
-  const icsYt = buildCalendarIcs({ platform: yt, url: "https://www.youtube.com/watch?v=123", now: new Date("2026-12-14T00:00:00Z") });
+  const icsYt = buildCalendarIcs({ platform: yt, violation: "저작물(사진·영상·글) 무단 복제·저작권 침해", url: "https://www.youtube.com/watch?v=123", now: new Date("2026-12-14T00:00:00Z") });
   assert.equal((icsYt.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.match(icsYt, /영업일/);
+  assert.match(icsYt, /DTSTART;VALUE=DATE:20261228/); // 12월 14일(월)부터 10영업일
 });
 
 await test("SHA-256 helper and RDAP parser work accurately", async () => {

@@ -6,6 +6,7 @@ import {
 import {
   buildCalendarIcs,
   buildTakedownDraft,
+  calendarKindFor,
   formatKstIso,
   parseRdapSummary,
   sha256Hex,
@@ -13,8 +14,15 @@ import {
 
 const $ = (id) => document.getElementById(id);
 
+const ICS_LABEL = {
+  kr30: "임시조치 30일 일정(.ics) 저장",
+  yt10: "저작권 반론 10영업일 일정(.ics) 저장",
+  recheck: "7일·30일 뒤 다시 볼 일정(.ics) 저장",
+};
+
 const state = {
   url: "",
+  tabUrl: "", // 실제로 열려 있는 탭의 주소. 주소 칸을 고쳐도 바뀌지 않는다.
   title: "",
   capturedAt: new Date(),
   platform: matchPlatformByUrl(""),
@@ -25,6 +33,7 @@ function renderPlatform() {
   $("platform-badge").textContent = state.platform.category;
   $("platform-cat").textContent = state.platform.name;
   $("platform-name").textContent = state.platform.name;
+  $("platform-contact").textContent = state.platform.contact || "-";
   $("platform-login").textContent = state.platform.loginRule;
   $("captured-time").textContent = formatKstIso(state.capturedAt);
 
@@ -36,12 +45,18 @@ function renderPlatform() {
     ul.appendChild(li);
   }
 
-  $("btn-open-portal").textContent = `${state.platform.portalLabel} ↗`;
-  $("btn-download-ics").textContent =
-    state.platform.calendarKind === "yt10"
-      ? "반론 10영업일 일정(.ics) 저장"
-      : "임시조치 30일 일정(.ics) 저장";
+  // 누를 공식 주소가 없는 곳은 우리 안내를 연다. 그때는 단추에 우리 안내라고 적는다.
+  $("btn-open-portal").textContent = state.platform.portalUrl
+    ? `${state.platform.portalLabel} ↗`
+    : "어바웃어스 안내에서 접수 방법 보기 ↗";
+  $("btn-open-guide").hidden = !state.platform.portalUrl;
 
+  renderDraft();
+}
+
+// 침해 유형에 따라 일정 종류가 달라진다. 저작권 신고에는 임시조치 30일을 쓰지 않는다.
+function renderDraft() {
+  $("btn-download-ics").textContent = ICS_LABEL[calendarKindFor(state.platform, $("sel-violation").value)];
   renderLetter();
 }
 
@@ -94,8 +109,10 @@ function openExternal(url) {
 async function captureEvidencePackage() {
   const now = new Date();
   state.capturedAt = now;
-  const stampFile = now.toISOString().replace(/[:.]/g, "-").slice(0, 19);
   const kst = formatKstIso(now);
+  const stampFile = `${kst.slice(0, 19).replace(" ", "_").replace(/:/g, "-")}-KST`;
+  // 요청서의 확인 시각이 저장한 기록의 시각과 같아지도록 화면을 다시 그린다.
+  renderPlatform();
 
   let screenshotHash = null;
   let screenshotSaved = false;
@@ -121,15 +138,17 @@ async function captureEvidencePackage() {
 
   const receipt = {
     schema: "aboutus-korea/evidence-receipt@1",
-    generatedBy: "어바웃어스 원클릭 삭제요청·증거채증 도우미 v1.0.2 (https://www.aboutusforyou.com/)",
+    generatedBy: "어바웃어스 원클릭 삭제요청·증거채증 도우미 v1.0.3 (https://www.aboutusforyou.com/)",
     note: "로컬 브라우저에서 생성된 참고용 채증 기록이며 법적 효력·원본성 판단은 수사기관·법원·플랫폼 기준에 따릅니다.",
     capturedAtUtc: now.toISOString(),
     capturedAtKst: kst,
     url: state.url,
+    capturedTabUrl: state.tabUrl || null,
     hostname: extractHostname(state.url),
     pageTitle: state.title,
     matchedPlatform: state.platform.name,
     officialPortalUrl: state.platform.portalUrl,
+    officialContact: state.platform.contact ?? null,
     screenshotFile: screenshotSaved ? `aboutus-evidence-${stampFile}.png` : null,
     screenshotSha256: screenshotHash,
   };
@@ -142,8 +161,8 @@ async function captureEvidencePackage() {
 
   showEvidenceStatus(
     screenshotSaved
-      ? `채증 저장 완료 (PNG + JSON) · 이미지 SHA-256: ${screenshotHash.slice(0, 20)}...`
-      : `채증 영수증(JSON) 저장 완료 · 기록 SHA-256: ${receiptHash.slice(0, 20)}...`,
+      ? `화면(PNG)과 기록(JSON)을 저장했습니다. 이미지 SHA-256: ${screenshotHash.slice(0, 20)}...`
+      : `이 화면은 캡처하지 못해 기록(JSON)만 저장했습니다. 기록 SHA-256: ${receiptHash.slice(0, 20)}...`,
   );
 }
 
@@ -152,16 +171,18 @@ async function runRdapLookup() {
   const host = extractHostname(state.url);
   const domain = extractRegistrableDomain(host);
   if (!domain) {
-    out.textContent = "유효한 http/https URL을 먼저 입력해 주세요.";
+    out.textContent = "http 또는 https로 시작하는 주소를 먼저 넣어 주세요.";
     return;
   }
-  out.textContent = `${domain} 공개 ICANN RDAP 조회 중...`;
+  out.textContent = `${domain} 도메인 등록 정보를 조회하고 있습니다...`;
   try {
     const res = await fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`, {
       headers: { Accept: "application/rdap+json, application/json" },
     });
     if (!res.ok) {
-      out.textContent = `RDAP 응답 코드 HTTP ${res.status} — 일부 .kr 또는 비공개 TLD는 웹 진단기에서 확인하세요.`;
+      out.textContent = res.status === 404
+        ? "등록 정보를 찾지 못했습니다(HTTP 404). 이 조회로 나오지 않는 도메인도 있습니다. 사이트 아래쪽의 연락처를 확인하세요."
+        : `조회 서버가 답을 주지 않았습니다(HTTP ${res.status}). 잠시 뒤 다시 눌러 보세요.`;
       return;
     }
     const json = await res.json();
@@ -171,8 +192,8 @@ async function runRdapLookup() {
     const rows = [
       ["조회 도메인", sum.domain],
       ["등록기관 (Registrar)", sum.registrar],
-      ["CDN · 인프라 판정", sum.cdnHint],
-      ["Abuse / 연락 이메일", sum.abuseEmails.length ? sum.abuseEmails.join(", ") : "RDAP 비공개 (웹사이트 하단·Cloudflare Abuse 확인)"],
+      ["네임서버로 본 단서", sum.cdnHint],
+      ["신고·연락 이메일", sum.abuseEmails.length ? sum.abuseEmails.join(", ") : "공개되지 않음(사이트 아래쪽 연락처를 확인하세요)"],
       ["네임서버 (NS)", sum.nameservers.length ? sum.nameservers.join(", ") : "미확인"],
     ];
     for (const [k, v] of rows) {
@@ -188,7 +209,7 @@ async function runRdapLookup() {
       out.appendChild(div);
     }
   } catch {
-    out.textContent = "네트워크 오류로 RDAP 조회에 실패했습니다. 웹 5건 동시 진단기를 이용해 주세요.";
+    out.textContent = "연결하지 못해 조회에 실패했습니다. 잠시 뒤 다시 누르거나 URL 삭제 진단기를 써 보세요.";
   }
 }
 
@@ -215,7 +236,10 @@ async function init() {
   if (typeof chrome !== "undefined" && chrome.tabs?.query) {
     try {
       const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (activeTab?.url) state.url = activeTab.url;
+      if (activeTab?.url) {
+        state.url = activeTab.url;
+        state.tabUrl = activeTab.url;
+      }
       if (activeTab?.title) state.title = activeTab.title;
     } catch {
       // Fallback to manual URL input
@@ -232,11 +256,11 @@ async function init() {
   });
 
   for (const id of ["sel-violation", "sel-lang", "inp-excerpt", "inp-applicant"]) {
-    $(id).addEventListener("input", renderLetter);
-    $(id).addEventListener("change", renderLetter);
+    $(id).addEventListener("input", renderDraft);
+    $(id).addEventListener("change", renderDraft);
   }
 
-  $("btn-open-portal").addEventListener("click", () => openExternal(state.platform.portalUrl));
+  $("btn-open-portal").addEventListener("click", () => openExternal(state.platform.portalUrl ?? state.platform.guideUrl));
   $("btn-open-guide").addEventListener("click", () => openExternal(state.platform.guideUrl));
   $("btn-open-live-diag").addEventListener("click", () =>
     openExternal("https://www.aboutusforyou.com/url-%EC%82%AD%EC%A0%9C-%EC%A7%84%EB%8B%A8%EA%B8%B0"),
@@ -245,9 +269,11 @@ async function init() {
   $("btn-run-rdap").addEventListener("click", () => void runRdapLookup());
 
   $("btn-download-ics").addEventListener("click", () => {
-    const ics = buildCalendarIcs({ platform: state.platform, url: state.url, now: new Date() });
-    triggerDownload(`aboutus-${state.platform.calendarKind}-reminder.ics`, ics, "text/calendar;charset=utf-8");
-    showEvidenceStatus("캘린더(.ics) 저장 완료 — 애플·구글·아웃룩 캘린더에서 바로 열어 일정을 등록하세요.");
+    const violation = $("sel-violation").value;
+    const kind = calendarKindFor(state.platform, violation);
+    const ics = buildCalendarIcs({ platform: state.platform, violation, url: state.url, now: new Date() });
+    triggerDownload(`aboutus-${kind}-reminder.ics`, ics, "text/calendar;charset=utf-8");
+    showEvidenceStatus("오늘부터 센 일정 파일(.ics)을 저장했습니다. 쓰는 캘린더에서 열어 등록하고, 실제 시작일이 다르면 날짜를 옮기세요.");
   });
 
   $("btn-copy-letter").addEventListener("click", async () => {
@@ -263,7 +289,7 @@ async function init() {
   });
 
   $("btn-download-letter").addEventListener("click", () => {
-    const stamp = new Date().toISOString().slice(0, 10);
+    const stamp = formatKstIso().slice(0, 10);
     triggerDownload(`aboutus-takedown-${stamp}.txt`, $("letter-preview").value, "text/plain;charset=utf-8");
   });
 }

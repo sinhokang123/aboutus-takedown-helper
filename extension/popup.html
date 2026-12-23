@@ -31,23 +31,27 @@
 
     <nav class="tabs" role="tablist" aria-label="기능 전환">
       <button type="button" class="tab active" data-tab="portal" role="tab" aria-selected="true">1. 창구·채증</button>
-      <button type="button" class="tab" data-tab="rdap" role="tab" aria-selected="false">2. RDAP 호스팅</button>
-      <button type="button" class="tab" data-tab="letter" role="tab" aria-selected="false">3. 요청서·DMCA</button>
+      <button type="button" class="tab" data-tab="rdap" role="tab" aria-selected="false">2. 도메인 조회</button>
+      <button type="button" class="tab" data-tab="letter" role="tab" aria-selected="false">3. 요청서 초안</button>
     </nav>
 
     <!-- TAB 1: Official Portal + SHA-256 Local Evidence Capture + .ics -->
     <section id="panel-portal" class="panel active" role="tabpanel">
       <div class="card">
         <div class="kv">
-          <span class="k">매칭된 플랫폼</span>
+          <span class="k">알아본 서비스</span>
           <strong id="platform-name" class="v">-</strong>
+        </div>
+        <div class="kv">
+          <span class="k">공식 접수처</span>
+          <p id="platform-contact" class="v-sm">-</p>
         </div>
         <div class="kv">
           <span class="k">접수 자격·요건</span>
           <p id="platform-login" class="v-sm">-</p>
         </div>
         <div class="kv">
-          <span class="k">필수 준비 체크리스트</span>
+          <span class="k">준비할 것</span>
           <ul id="platform-checklist" class="chk-list"></ul>
         </div>
       </div>
@@ -65,18 +69,18 @@
     <!-- TAB 2: Live ICANN RDAP Lookup -->
     <section id="panel-rdap" class="panel" role="tabpanel">
       <p class="desc">
-        해외 사이트·미러 사이트의 <strong>도메인 등록기관(Registrar)·네임서버·CDN(Cloudflare 등)·Abuse 연락처</strong>를 조회합니다. RDAP 조회 버튼을 누르면 현재 탭 또는 직접 입력한 URL에서 도메인 이름을 추출해 rdap.org로 보냅니다.
+        해외 사이트·미러 사이트의 <strong>도메인 등록기관, 네임서버, 공개된 신고 메일</strong>을 조회합니다. RDAP 조회 버튼을 누르면 현재 탭 또는 직접 입력한 URL에서 도메인 이름을 추출해 rdap.org로 보냅니다.
       </p>
       <div class="btn-row">
         <button type="button" id="btn-run-rdap" class="btn btn-primary">도메인 RDAP 실시간 조회</button>
-        <button type="button" id="btn-open-live-diag" class="btn btn-secondary">웹 5건 동시 진단기 ↗</button>
+        <button type="button" id="btn-open-live-diag" class="btn btn-secondary">URL 삭제 진단기 열기 ↗</button>
       </div>
       <div id="rdap-output" class="rdap-box">
         <p class="muted">위 입력란에서 조회할 주소를 확인한 뒤 도메인 RDAP 실시간 조회 버튼을 누르세요.</p>
       </div>
     </section>
 
-    <!-- TAB 3: Korean / English DMCA Letter Generator -->
+    <!-- TAB 3: Korean / English letter draft (DMCA wording only for copyright) -->
     <section id="panel-letter" class="panel" role="tabpanel">
       <div class="row-2">
         <div>
@@ -84,7 +88,7 @@
           <select id="sel-violation" class="inp">
             <option value="명예훼손·허위사실 유포">명예훼손·허위사실</option>
             <option value="사생활 침해·개인정보(실명·연락처·사진) 무단 노출">개인정보·초상권 노출</option>
-            <option value="저작물(사진·영상·글) 무단 복제·저작권 침해">저작권·불펌(DMCA)</option>
+            <option value="저작물(사진·영상·글) 무단 복제·저작권 침해">저작권·불펌</option>
             <option value="계정 사칭·도용">계정 사칭·도용</option>
             <option value="매장·기업 허위 리뷰 및 영업방해">허위 리뷰·영업방해</option>
           </select>
@@ -93,7 +97,7 @@
           <label for="sel-lang" class="lbl">문서 언어</label>
           <select id="sel-lang" class="inp">
             <option value="ko">국문 삭제요청서</option>
-            <option value="en">영문 DMCA / Abuse</option>
+            <option value="en">영문 신고문</option>
           </select>
         </div>
       </div>
@@ -124,8 +128,8 @@
     </p>
     <div class="ftr-links">
       <a href="https://www.aboutusforyou.com/" target="_blank" rel="noopener noreferrer">어바웃어스 홈</a>
-      <a href="https://www.aboutusforyou.com/%EB%AC%B4%EB%A3%8C-%EC%82%AD%EC%A0%9C-%EB%8F%84%EA%B5%AC" target="_blank" rel="noopener noreferrer">무료 도구 8종</a>
-      <a href="https://www.aboutusforyou.com/%EC%82%AD%EC%A0%9C-%EC%B0%BD%EA%B5%AC-%EB%94%94%EB%A0%89%ED%84%B0%EB%A6%AC" target="_blank" rel="noopener noreferrer">44개 창구</a>
+      <a href="https://www.aboutusforyou.com/%EB%AC%B4%EB%A3%8C-%EC%82%AD%EC%A0%9C-%EB%8F%84%EA%B5%AC" target="_blank" rel="noopener noreferrer">무료 도구 7종</a>
+      <a href="https://www.aboutusforyou.com/%EC%82%AD%EC%A0%9C-%EC%B0%BD%EA%B5%AC-%EB%94%94%EB%A0%89%ED%84%B0%EB%A6%AC" target="_blank" rel="noopener noreferrer">창구 44곳</a>
       <a href="https://pf.kakao.com/_HZuxmb/chat" target="_blank" rel="noopener noreferrer">비공개 1차 무료 검토 ↗</a>
     </div>
     <p class="ftr-nap">어바웃어스(대표 강신영 · 사업자등록번호 311-11-53892) · 오픈소스 MIT</p>

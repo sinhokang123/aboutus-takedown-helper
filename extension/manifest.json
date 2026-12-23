@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "어바웃어스 — 원클릭 삭제요청·증거채증 도우미",
   "short_name": "어바웃어스 삭제 도우미",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "현재 페이지의 화면과 SHA-256 해시를 저장하고, 신고 창구를 찾아 삭제요청서 초안과 일정 파일을 만듭니다. 필요할 때만 도메인 등록 정보를 조회합니다.",
   "homepage_url": "https://www.aboutusforyou.com/",
   "author": "어바웃어스 (AboutUs Korea)",
